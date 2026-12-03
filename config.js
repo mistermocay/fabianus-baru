@@ -5,7 +5,7 @@ window.WEDDING_CONFIG = {
   groomFull: "Fabianus Siltian Simbarja",
   brideFull: "Odelia Ocarina Oktoberlian",
   groomFather: "Petrus Sugiri Susila Simbarja",
-  brideFather: "Pilippus Benetius Dwi Harsono",
+  brideFather: "Philippus Benetius Dwi Harsono",
 
   weddingDateISO: "2026-12-30",
   ceremonyStart: "2026-12-30T10:00:00+07:00",
