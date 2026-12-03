@@ -13,6 +13,38 @@
   <link rel="stylesheet" href="rsvp-loading.css">
   <link rel="stylesheet" href="invitation-gate.css">
   <link rel="stylesheet" href="design-polish.css">
+  <style>
+    .gallery-grid img { cursor: zoom-in; transition: filter .25s, transform .25s; }
+    .gallery-grid img:hover { filter: brightness(.92); }
+    main > section:not(.cover) img:not([alt=""]):not(.gallery-lightbox-image) { cursor: zoom-in; transition: filter .25s, transform .25s; }
+    main > section:not(.cover) img:not([alt=""]):not(.gallery-lightbox-image):hover { filter: brightness(.92); }
+    .gallery-lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10, 24, 20, .96); color: #fff; }
+    .gallery-lightbox::backdrop { background: rgba(10, 24, 20, .96); }
+    .gallery-lightbox-content { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+    .gallery-lightbox-image { max-width: calc(100vw - 140px); max-height: calc(100dvh - 90px); width: auto; height: auto; object-fit: contain; }
+    .gallery-lightbox-close, .gallery-lightbox-prev, .gallery-lightbox-next { position: absolute; z-index: 2; border: 1px solid rgba(255,255,255,.35); background: rgba(20,40,33,.75); color: #fff; cursor: pointer; backdrop-filter: blur(8px); }
+    .gallery-lightbox-close { top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; font-size: 24px; }
+    .gallery-lightbox-prev, .gallery-lightbox-next { top: 50%; width: 48px; height: 48px; border-radius: 50%; font-size: 28px; transform: translateY(-50%); }
+    .gallery-lightbox-prev { left: 24px; }
+    .gallery-lightbox-next { right: 24px; }
+    .gallery-lightbox-counter { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: .15em; color: #ddd4c4; }
+    @media (max-width: 700px) {
+      .gallery-lightbox-image { max-width: calc(100vw - 24px); max-height: calc(100dvh - 130px); }
+      .gallery-lightbox-prev, .gallery-lightbox-next { top: auto; bottom: 18px; width: 44px; height: 44px; transform: none; }
+      .gallery-lightbox-prev { left: 20px; }
+      .gallery-lightbox-next { right: 20px; }
+      .gallery-lightbox-counter { bottom: 32px; }
+    }
+    .story-section-alt,
+    .story-section-reverse { background: #17372f; }
+    .story-section-reverse { grid-template-columns: 1fr 1fr; }
+    .story-section-reverse .story-copy { order: 1; }
+    .story-section-reverse .story-photo { order: 2; }
+    @media (max-width: 700px) {
+      .story-section-reverse .story-copy { order: 2; }
+      .story-section-reverse .story-photo { order: 1; }
+    }
+  </style>
 </head>
 <body>
   <div class="loading-screen" id="loadingScreen"><span class="loading-mark">F <i>&</i> O</span><span>THE WEDDING OF</span></div>
@@ -103,18 +135,50 @@
       <div class="story-copy"><p class="eyebrow light">A LITTLE STORY</p><h2 class="light-heading">Berawal dari sebuah cerita.</h2><p>Tidak ada yang benar-benar direncanakan dari awal, semua berjalan mengalir begitu saja. Berawal dari pertemuan secara online yang sederhana, saling menyapa tanpa ekspektasi, lalu perlahan menemukan kenyamanan dalam percakapan kecil yang terus berlanjut.</p></div>
     </section>
 
+    <section class="story-section story-section-alt reveal">
+      <div class="story-photo"><img src="assets/Love Story 1.jpg" alt="Love story pertama" onerror="this.style.display='none'"></div>
+      <div class="story-copy">
+        <p class="eyebrow light">THE JOURNEY</p>
+        <h2 class="light-heading">Hari demi hari.</h2>
+        <p>Hari demi hari kita jalani dan tanpa sadar menjadi momen yang paling ditunggu. Tawa-tawa ringan berubah menjadi rasa yang lebih dalam. Dari yang biasa menjadi sesuatu yang tidak dapat diabaikan. Namun, perjalanan ini bukan tanpa ujian: jarak yang memisahkan, ego yang harus diredam, dan saat semuanya terasa tidak pasti, mempertanyakan apakah semua ini layak untuk diperjuangkan.</p>
+      </div>
+    </section>
+
+    <section class="story-section story-section-reverse reveal">
+      <div class="story-copy">
+        <p class="eyebrow light">GROWING TOGETHER</p>
+        <h2 class="light-heading">Belajar bertahan.</h2>
+        <p>Bagaikan dua mata pisau yang saling mengasah satu sama lain, kami belajar menerima kekurangan, menguatkan saat rapuh, tumbuh dalam setiap proses, dan tidak berhenti untuk berjuang. Dari pertemuan sederhana, melewati keraguan, hingga akhirnya yakin untuk melangkah bersama. Karena cinta bukan tentang yang paling mudah, tetapi tentang siapa yang tetap bertahan sampai akhir. Sejatinya, rumah bukanlah sebuah tempat, melainkan seseorang yang akan selalu kita pilih untuk pulang.</p>
+      </div>
+      <div class="story-photo"><img src="assets/Love story 2.JPG" alt="Love story kedua" onerror="this.style.display='none'"></div>
+    </section>
+
     <section class="gallery section-pad reveal" id="gallery">
       <p class="eyebrow">CAPTURED MOMENTS</p><h2>Wedding <i>Gallery</i></h2>
       <p class="section-subtitle">Potongan cerita yang ingin kami kenang selamanya.</p>
       <div class="gallery-grid">
-        <img src="assets/gallery-1.jpg" alt="Wedding gallery 1" onerror="this.style.display='none'">
-        <img src="assets/gallery-2.jpg" alt="Wedding gallery 2" onerror="this.style.display='none'">
-        <img src="assets/gallery-3.jpg" alt="Wedding gallery 3" onerror="this.style.display='none'">
-        <img src="assets/gallery-4.jpg" alt="Wedding gallery 4" onerror="this.style.display='none'">
+        <img src="assets/KOM00067.jpg" alt="Wedding gallery - KOM00067" onerror="this.style.display='none'">
+        <img src="assets/DSC08405(2).png" alt="Wedding gallery - DSC08405" onerror="this.style.display='none'">
+        <img src="assets/DSC08082(2).png" alt="Wedding gallery - DSC08082" onerror="this.style.display='none'">
+        <img src="assets/KOM00102.jpg" alt="Wedding gallery - KOM00102" onerror="this.style.display='none'">
+        <img src="assets/DSC08106(2).png" alt="Wedding gallery - DSC08106" onerror="this.style.display='none'">
+        <img src="assets/KOM00212.JPG" alt="Wedding gallery - KOM00212" onerror="this.style.display='none'">
+        <img src="assets/KOM00215.JPG" alt="Wedding gallery - KOM00215" onerror="this.style.display='none'">
+        <img src="assets/Bekgrawn Merah 1.jpg" alt="Wedding gallery - Bekgrawn Merah 1" onerror="this.style.display='none'">
+        <img src="assets/Bekgrawn Merah 2.jpg" alt="Wedding gallery - Bekgrawn Merah 2" onerror="this.style.display='none'">
         <img src="assets/gallery-5.jpg" alt="Wedding gallery 5" onerror="this.style.display='none'">
-        <img src="assets/gallery-6.jpg" alt="Wedding gallery 6" onerror="this.style.display='none'">
       </div>
     </section>
+
+  <dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Tampilan foto wedding gallery">
+    <div class="gallery-lightbox-content">
+      <button class="gallery-lightbox-close" type="button" aria-label="Tutup foto">&times;</button>
+      <button class="gallery-lightbox-prev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+      <img class="gallery-lightbox-image" id="galleryLightboxImage" src="" alt="">
+      <button class="gallery-lightbox-next" type="button" aria-label="Foto berikutnya">&#8250;</button>
+      <p class="gallery-lightbox-counter" id="galleryLightboxCounter"></p>
+    </div>
+  </dialog>
 
     <section class="gift-section section-pad reveal" id="gift">
       <p class="eyebrow light">A TOKEN OF LOVE</p><h2 class="light-heading">Wanna give us<br><i>some gifts?</i></h2>
