@@ -67,6 +67,48 @@
   }), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
+  const galleryImages = [...document.querySelectorAll("main > section:not(.cover) img:not(.gallery-lightbox-image)")];
+  const galleryLightbox = $("galleryLightbox");
+  const galleryLightboxImage = $("galleryLightboxImage");
+  const galleryLightboxCounter = $("galleryLightboxCounter");
+  let galleryIndex = 0;
+
+  const showGalleryImage = (index) => {
+    galleryIndex = (index + galleryImages.length) % galleryImages.length;
+    const image = galleryImages[galleryIndex];
+    galleryLightboxImage.src = image.currentSrc || image.src;
+    galleryLightboxImage.alt = image.alt;
+    galleryLightboxCounter.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
+  };
+
+  galleryImages.forEach((image, index) => {
+    image.tabIndex = 0;
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-label", `Buka ${image.alt}`);
+    const openImage = () => {
+      showGalleryImage(index);
+      galleryLightbox.showModal();
+    };
+    image.addEventListener("click", openImage);
+    image.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openImage();
+      }
+    });
+  });
+
+  galleryLightbox.querySelector(".gallery-lightbox-close").addEventListener("click", () => galleryLightbox.close());
+  galleryLightbox.querySelector(".gallery-lightbox-prev").addEventListener("click", () => showGalleryImage(galleryIndex - 1));
+  galleryLightbox.querySelector(".gallery-lightbox-next").addEventListener("click", () => showGalleryImage(galleryIndex + 1));
+  galleryLightbox.addEventListener("click", event => {
+    if (event.target === galleryLightbox) galleryLightbox.close();
+  });
+  galleryLightbox.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") showGalleryImage(galleryIndex - 1);
+    if (event.key === "ArrowRight") showGalleryImage(galleryIndex + 1);
+  });
+
   const form = $("rsvpForm"), status = $("formStatus"), wishes = $("wishesList");
   const rsvpLoading = $("rsvpLoading"), submitButton = form.querySelector('button[type="submit"]');
   const renderWishes = (items) => {
