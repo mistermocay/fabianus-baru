@@ -28,6 +28,17 @@
     .gallery-lightbox-prev { left: 24px; }
     .gallery-lightbox-next { right: 24px; }
     .gallery-lightbox-counter { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: .15em; color: #ddd4c4; }
+    .event-details .event-date {
+      color: #5d695e;
+      font-size: clamp(13px, 1.15vw, 15px);
+      letter-spacing: .1em;
+      line-height: 1.5;
+    }
+    .event-details p.event-time {
+      color: #8c714b;
+      font: 500 clamp(20px, 2vw, 24px)/1.2 "Lora", serif;
+      margin: 0 0 16px;
+    }
     @media (max-width: 700px) {
       .gallery-lightbox-image { max-width: calc(100vw - 24px); max-height: calc(100dvh - 130px); }
       .gallery-lightbox-prev, .gallery-lightbox-next { top: auto; bottom: 18px; width: 44px; height: 44px; transform: none; }
@@ -37,12 +48,28 @@
     }
     .story-section-alt,
     .story-section-reverse { background: #17372f; }
-    .story-section-reverse { grid-template-columns: 1fr 1fr; }
-    .story-section-reverse .story-copy { order: 1; }
-    .story-section-reverse .story-photo { order: 2; }
+    .story-section-reverse {
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 72px);
+      min-height: 0;
+      padding: clamp(50px, 7vw, 90px) max(7vw, 22px);
+    }
+    .story-section-reverse .story-copy { order: 1; padding: 0; }
+    .story-section-reverse .story-photo {
+      order: 2;
+      min-height: 0;
+      aspect-ratio: 1.416 / 1;
+    }
+    .story-section-reverse .story-photo img {
+      height: 100%;
+      min-height: 0;
+      object-position: 20% center;
+    }
     @media (max-width: 700px) {
-      .story-section-reverse .story-copy { order: 2; }
-      .story-section-reverse .story-photo { order: 1; }
+      .story-section-reverse { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+      .story-section-reverse .story-copy { order: 2; padding: 65px 28px; }
+      .story-section-reverse .story-photo { order: 1; height: auto; }
     }
   </style>
 </head>
@@ -108,7 +135,7 @@
       <div class="event-card">
         <div class="event-photo"><img src="assets/event.jpg" alt="Foto suasana pernikahan" onerror="this.style.display='none'"></div>
         <div class="event-details">
-          <p class="eyebrow">RABU · 30 DESEMBER 2026</p>
+          <p class="eyebrow event-date">RABU · 30 DESEMBER 2026</p>
           <div class="event-item">
             <p class="event-number">01</p>
             <h3>Holy Matrimony</h3>
