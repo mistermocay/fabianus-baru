@@ -29,7 +29,7 @@ Masukkan file dengan nama berikut ke folder `assets/` (JPG/MP3):
 - `event.jpg` — foto untuk detail acara.
 - `story.jpg` — foto untuk section cerita.
 - `gallery-1.jpg` sampai `gallery-6.jpg` — foto galeri.
-- `music.mp3` — backsound (opsional).
+- `Kasih 3.mp3` — backsound yang diputar saat undangan dibuka (opsional).
 
 Foto galeri final belum disertakan karena PDF menyebutkan Fabi akan memilih foto yang akan digunakan. Gunakan foto yang memang sudah mendapat izin dari pemiliknya. Ukuran rekomendasi: cover/story 1600×2200 px; portrait 1000×1400 px; gallery 1200×1500 px; kompres JPG/WebP agar cepat dibuka di ponsel.
 
