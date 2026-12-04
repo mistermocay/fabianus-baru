@@ -40,17 +40,21 @@
   const invitationContent = document.querySelectorAll("main > :not(.cover)");
   invitationContent.forEach(section => { section.inert = true; });
 
+  const music = $("bgMusic");
+  const playMusicFromStart = async () => {
+    music.currentTime = 0;
+    await music.play();
+    $("musicButton").classList.add("playing");
+  };
   $("openInvitation").addEventListener("click", () => {
     document.body.classList.add("opened");
     invitationContent.forEach(section => { section.inert = false; });
     $("couple").scrollIntoView({ behavior: "smooth" });
-    const music = $("bgMusic");
-    if (music && music.querySelector("source")?.getAttribute("src")) music.play().then(() => $("musicButton").classList.add("playing")).catch(() => {});
+    if (music && music.querySelector("source")?.getAttribute("src")) playMusicFromStart().catch(() => {});
   });
 
-  const music = $("bgMusic");
   $("musicButton").addEventListener("click", async () => {
-    if (music.paused) { try { await music.play(); $("musicButton").classList.add("playing"); } catch {} }
+    if (music.paused) { try { await playMusicFromStart(); } catch {} }
     else { music.pause(); $("musicButton").classList.remove("playing"); }
   });
 
