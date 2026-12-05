@@ -75,9 +75,35 @@
   </style>
 </head>
 <body>
-  <div class="loading-screen" id="loadingScreen"><span class="loading-mark">F <i>&</i> O</span><span>THE WEDDING OF</span></div>
+  <section class="invitation-gate" id="invitationGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-frame" aria-hidden="true"></div>
+    <div class="gate-content">
+      <p class="eyebrow light gate-eyebrow">YOU ARE INVITED</p>
+      <div class="gate-monogram" aria-hidden="true">F <i>&amp;</i> O</div>
+      <p class="gate-title" id="gateTitle">THE WEDDING OF</p>
+      <div class="gate-envelope" aria-hidden="true">
+        <div class="gate-envelope-back"></div>
+        <div class="gate-letter"><span>Fabi &amp; Oca</span></div>
+        <svg class="gate-envelope-front" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gateEnvelopeFrontFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d7c6a5"></stop>
+              <stop offset="1" stop-color="#c3aa7e"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M0 0 50 58 100 0 100 100 0 100Z" fill="url(#gateEnvelopeFrontFill)"></path>
+        </svg>
+        <svg class="gate-envelope-flap" viewBox="0 0 100 61" preserveAspectRatio="none">
+          <path d="M0 0H100L50 61Z" fill="#c6ad82"></path>
+        </svg>
+        <div class="gate-envelope-seal">F&amp;O</div>
+      </div>
+      <button class="gate-open-button" id="openInvitation" type="button">Buka Undangan <span>↗</span></button>
+      <p class="gate-hint">Sentuh untuk membuka undangan</p>
+    </div>
+  </section>
 
-  <main>
+  <main id="invitationMain">
     <section class="cover" id="home">
       <div class="cover-image"></div>
       <div class="cover-shade"></div>
@@ -87,7 +113,6 @@
         <p class="cover-date">Surakarta . 30.12.2026</p>
         <div class="invite-to">Kepada Bapak/Ibu/Saudara/i</div>
         <div class="guest-name" id="guestName">Tamu Undangan</div>
-        <button class="button button-light" id="openInvitation">Buka Undangan <span>↗</span></button>
         <p class="cover-note">Dengan penuh rasa syukur, kami mengundang Anda<br>untuk menjadi bagian dari hari bahagia kami.</p>
       </div>
       <div class="cover-bottom">SCROLL TO EXPLORE <span>↓</span></div>
@@ -251,7 +276,7 @@
     </div>
   </dialog>
   <button class="music-button" id="musicButton" aria-label="Putar musik">♫</button>
-  <audio id="bgMusic" loop preload="auto" autoplay playsinline><source src="assets/Kasih 3.mp3" type="audio/mpeg"></audio>
+  <audio id="bgMusic" loop preload="none" playsinline><source src="assets/Kasih 3.mp3" type="audio/mpeg"></audio>
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
