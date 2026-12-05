@@ -174,10 +174,6 @@ body:not(.opened) {
   outline-offset: 4px;
 }
 
-.gate-open-button span {
-  font-size: 15px;
-}
-
 .gate-hint {
   margin: 14px 0 0;
   color: #c5c8bd;
