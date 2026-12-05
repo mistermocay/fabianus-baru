@@ -45,17 +45,31 @@
     music.currentTime = 0;
     await music.play();
     $("musicButton").classList.add("playing");
+    $("musicButton").setAttribute("aria-label", "Hentikan musik");
   };
+  if (music?.querySelector("source")?.getAttribute("src")) {
+    music.play()
+      .then(() => {
+        $("musicButton").classList.add("playing");
+        $("musicButton").setAttribute("aria-label", "Hentikan musik");
+      })
+      .catch(() => {});
+  }
+
   $("openInvitation").addEventListener("click", () => {
     document.body.classList.add("opened");
     invitationContent.forEach(section => { section.inert = false; });
     $("couple").scrollIntoView({ behavior: "smooth" });
-    if (music && music.querySelector("source")?.getAttribute("src")) playMusicFromStart().catch(() => {});
+    if (music?.paused && music.querySelector("source")?.getAttribute("src")) playMusicFromStart().catch(() => {});
   });
 
   $("musicButton").addEventListener("click", async () => {
     if (music.paused) { try { await playMusicFromStart(); } catch {} }
-    else { music.pause(); $("musicButton").classList.remove("playing"); }
+    else {
+      music.pause();
+      $("musicButton").classList.remove("playing");
+      $("musicButton").setAttribute("aria-label", "Putar musik");
+    }
   });
 
   document.querySelectorAll("[data-copy]").forEach(button => {
