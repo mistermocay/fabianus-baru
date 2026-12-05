@@ -37,54 +37,51 @@
   };
   countdown(); setInterval(countdown, 1000);
 
-  const invitationContent = document.querySelectorAll("main > :not(.cover)");
-  invitationContent.forEach(section => { section.inert = true; });
+  const invitationMain = $("invitationMain");
+  const invitationGate = $("invitationGate");
+  const openInvitationButton = $("openInvitation");
+  invitationMain.inert = true;
 
   const music = $("bgMusic");
+  const musicButton = $("musicButton");
+  const showMusicError = () => {
+    musicButton.setAttribute("aria-label", "Musik gagal diputar, klik untuk mencoba lagi");
+    musicButton.title = "Musik gagal diputar. Klik untuk mencoba lagi.";
+  };
+  const showMusicPlaying = () => {
+    musicButton.classList.add("playing");
+    musicButton.setAttribute("aria-label", "Hentikan musik");
+    musicButton.title = "Hentikan musik";
+  };
   const playMusicFromStart = async () => {
     music.currentTime = 0;
     await music.play();
-    $("musicButton").classList.add("playing");
-    $("musicButton").setAttribute("aria-label", "Hentikan musik");
+    showMusicPlaying();
   };
-  const removeMusicActivationListeners = () => {
-    window.removeEventListener("pointerdown", handleMusicActivation);
-    window.removeEventListener("keydown", handleMusicActivation);
-  };
-  const handleMusicActivation = event => {
-    if (event.target instanceof Element && event.target.closest("#musicButton")) return;
-    if (!music.paused) {
-      removeMusicActivationListeners();
-      return;
-    }
-    playMusicFromStart().then(removeMusicActivationListeners).catch(() => {});
-  };
-  window.addEventListener("pointerdown", handleMusicActivation);
-  window.addEventListener("keydown", handleMusicActivation);
 
-  if (music?.querySelector("source")?.getAttribute("src")) {
-    music.play()
-      .then(() => {
-        $("musicButton").classList.add("playing");
-        $("musicButton").setAttribute("aria-label", "Hentikan musik");
-        removeMusicActivationListeners();
-      })
-      .catch(() => {});
-  }
-
-  $("openInvitation").addEventListener("click", () => {
-    document.body.classList.add("opened");
-    invitationContent.forEach(section => { section.inert = false; });
-    $("couple").scrollIntoView({ behavior: "smooth" });
-    if (music?.paused && music.querySelector("source")?.getAttribute("src")) playMusicFromStart().catch(() => {});
+  openInvitationButton.addEventListener("click", () => {
+    openInvitationButton.disabled = true;
+    document.body.classList.add("opening-invitation");
+    invitationGate.classList.add("is-opening");
+    const finishOpening = event => {
+      if (event.target !== invitationGate || event.propertyName !== "transform") return;
+      invitationGate.removeEventListener("transitionend", finishOpening);
+      document.body.classList.add("opened");
+      document.body.classList.remove("opening-invitation");
+      invitationMain.inert = false;
+      invitationGate.hidden = true;
+    };
+    invitationGate.addEventListener("transitionend", finishOpening);
+    if (music?.paused && music.querySelector("source")?.getAttribute("src")) playMusicFromStart().catch(showMusicError);
   });
 
   $("musicButton").addEventListener("click", async () => {
-    if (music.paused) { try { await playMusicFromStart(); } catch {} }
+    if (music.paused) { playMusicFromStart().catch(showMusicError); }
     else {
       music.pause();
       $("musicButton").classList.remove("playing");
       $("musicButton").setAttribute("aria-label", "Putar musik");
+      $("musicButton").title = "Putar musik";
     }
   });
 
@@ -186,5 +183,4 @@
     }
   });
 
-  window.addEventListener("load", () => setTimeout(() => $("loadingScreen").classList.add("hidden"), 650));
 })();
