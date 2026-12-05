@@ -47,11 +47,27 @@
     $("musicButton").classList.add("playing");
     $("musicButton").setAttribute("aria-label", "Hentikan musik");
   };
+  const removeMusicActivationListeners = () => {
+    window.removeEventListener("pointerdown", handleMusicActivation);
+    window.removeEventListener("keydown", handleMusicActivation);
+  };
+  const handleMusicActivation = event => {
+    if (event.target instanceof Element && event.target.closest("#musicButton")) return;
+    if (!music.paused) {
+      removeMusicActivationListeners();
+      return;
+    }
+    playMusicFromStart().then(removeMusicActivationListeners).catch(() => {});
+  };
+  window.addEventListener("pointerdown", handleMusicActivation);
+  window.addEventListener("keydown", handleMusicActivation);
+
   if (music?.querySelector("source")?.getAttribute("src")) {
     music.play()
       .then(() => {
         $("musicButton").classList.add("playing");
         $("musicButton").setAttribute("aria-label", "Hentikan musik");
+        removeMusicActivationListeners();
       })
       .catch(() => {});
   }
