@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#17372f">
   <meta name="format-detection" content="telephone=no">
   <meta name="description" content="Undangan pernikahan Fabi & Oca — 30 Desember 2026, Surakarta.">
-  <title>Fabi & Oca — Wedding Invitation</title>
+  <title>Oca & Fabi — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -50,27 +50,46 @@
     .story-section-alt,
     .story-section-reverse { background: #17372f; }
     .story-section-reverse {
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
       align-items: center;
-      gap: clamp(24px, 5vw, 72px);
+      gap: clamp(32px, 7vw, 96px);
       min-height: 0;
       padding: clamp(50px, 7vw, 90px) max(7vw, 22px);
     }
-    .story-section-reverse .story-copy { order: 1; padding: 0; }
+    .story-section-reverse .story-copy {
+      order: 1;
+      padding: 0;
+      max-width: 560px;
+      justify-self: end;
+    }
+    .story-section-reverse .story-copy h2 {
+      margin-bottom: 28px;
+    }
+    .story-section-reverse .story-copy p:last-child {
+      font-size: 13px;
+      line-height: 2.1;
+    }
     .story-section-reverse .story-photo {
       order: 2;
+      position: relative;
+      width: 100%;
       min-height: 0;
-      aspect-ratio: 1.416 / 1;
+      aspect-ratio: 4 / 5;
+      padding: 10px;
+      border: 1px solid rgba(211, 193, 162, .62);
+      background: transparent;
     }
     .story-section-reverse .story-photo img {
+      display: block;
       height: 100%;
       min-height: 0;
       object-position: 20% center;
     }
     @media (max-width: 700px) {
       .story-section-reverse { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
-      .story-section-reverse .story-copy { order: 2; padding: 65px 28px; }
-      .story-section-reverse .story-photo { order: 1; height: auto; }
+      .story-section-reverse .story-copy { order: 2; padding: 55px 28px 70px; }
+      .story-section-reverse .story-copy p:last-child { font-size: 12px; line-height: 2; }
+      .story-section-reverse .story-photo { order: 1; width: min(100% - 56px, 350px); height: auto; margin: 40px auto 0; }
     }
   </style>
 </head>
@@ -81,23 +100,6 @@
       <p class="eyebrow light gate-eyebrow">YOU ARE INVITED</p>
       <div class="gate-monogram" aria-hidden="true">F <i>&amp;</i> O</div>
       <p class="gate-title" id="gateTitle">THE WEDDING OF</p>
-      <div class="gate-envelope" aria-hidden="true">
-        <div class="gate-envelope-back"></div>
-        <div class="gate-letter"><span>Fabi &amp; Oca</span></div>
-        <svg class="gate-envelope-front" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="gateEnvelopeFrontFill" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#d7c6a5"></stop>
-              <stop offset="1" stop-color="#c3aa7e"></stop>
-            </linearGradient>
-          </defs>
-          <path d="M0 0 50 58 100 0 100 100 0 100Z" fill="url(#gateEnvelopeFrontFill)"></path>
-        </svg>
-        <svg class="gate-envelope-flap" viewBox="0 0 100 61" preserveAspectRatio="none">
-          <path d="M0 0H100L50 61Z" fill="#c6ad82"></path>
-        </svg>
-        <div class="gate-envelope-seal">F&amp;O</div>
-      </div>
       <button class="gate-open-button" id="openInvitation" type="button">Buka Undangan <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
       <p class="gate-hint">Sentuh untuk membuka undangan</p>
     </div>
@@ -200,7 +202,7 @@
     <section class="story-section story-section-reverse reveal">
       <div class="story-copy">
         <p class="eyebrow light">GROWING TOGETHER</p>
-        <h2 class="light-heading">Belajar bertahan.</h2>
+        <h2 class="light-heading">Rumahku.</h2>
         <p>Bagaikan dua mata pisau yang saling mengasah satu sama lain, kami belajar menerima kekurangan, menguatkan saat rapuh, tumbuh dalam setiap proses, dan tidak berhenti untuk berjuang. Dari pertemuan sederhana, melewati keraguan, hingga akhirnya yakin untuk melangkah bersama. Karena cinta bukan tentang yang paling mudah, tetapi tentang siapa yang tetap bertahan sampai akhir. Sejatinya, rumah bukanlah sebuah tempat, melainkan seseorang yang akan selalu kita pilih untuk pulang.</p>
       </div>
       <div class="story-photo"><img src="assets/Love story 2.JPG" alt="Love story kedua" onerror="this.style.display='none'"></div>
@@ -214,7 +216,7 @@
         <img src="assets/DSC08405(2).png" alt="Wedding gallery - DSC08405" onerror="this.style.display='none'">
         <img src="assets/DSC08082(2).png" alt="Wedding gallery - DSC08082" onerror="this.style.display='none'">
         <img src="assets/KOM00102.jpg" alt="Wedding gallery - KOM00102" onerror="this.style.display='none'">
-        <img src="assets/DSC08106(2).png" alt="Wedding gallery - DSC08106" onerror="this.style.display='none'">
+        <img src="assets/gallery-7.png" alt="Wedding gallery 7" onerror="this.style.display='none'">
         <img src="assets/KOM00212.JPG" alt="Wedding gallery - KOM00212" onerror="this.style.display='none'">
         <img src="assets/KOM00215.JPG" alt="Wedding gallery - KOM00215" onerror="this.style.display='none'">
         <img src="assets/Bekgrawn Merah 1.jpg" alt="Wedding gallery - Bekgrawn Merah 1" onerror="this.style.display='none'">
